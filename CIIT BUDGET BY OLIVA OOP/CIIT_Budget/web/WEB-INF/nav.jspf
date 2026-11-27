@@ -1,0 +1,18 @@
+<%
+    String uri = request.getRequestURI();
+%>
+<nav class="navbar">
+    <div class="nav-inner">
+        <div class="brand">
+            <span class="brand-badge">CIIT</span>
+            <span class="brand-title">CIIT Budget</span>
+        </div>
+        <div class="nav-links">
+            <a href="dashboard.jsp" class="<%= uri.endsWith("dashboard.jsp") ? "active" : "" %>">Dashboard</a>
+            <a href="transactions.jsp" class="<%= uri.endsWith("transactions.jsp") ? "active" : "" %>">Transactions</a>
+            <a href="budget.jsp" class="<%= uri.endsWith("budget.jsp") ? "active" : "" %>">Budget Caps</a>
+            <a href="convert.jsp" class="<%= uri.endsWith("convert.jsp") ? "active" : "" %>">Currency</a>
+            <a href="scan.jsp" class="<%= uri.endsWith("scan.jsp") ? "active" : "" %>">Receipt &amp; QR Scan</a>
+        </div>
+    </div>
+</nav>

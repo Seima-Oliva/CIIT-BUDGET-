@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="CIIT_Budget-impl" default="default" basedir="..">
+    <target name="default" depends="dist" description="Build whole project."/>
+
+    <target name="-pre-init"/>
+    <target name="-init-private" depends="-pre-init">
+        <property file="nbproject/private/private.properties"/>
+    </target>
+    <target name="-init-user" depends="-pre-init,-init-private">
+        <property file="${user.properties.file}"/>
+    </target>
+    <target name="-init-project" depends="-pre-init,-init-private,-init-user">
+        <property file="nbproject/project.properties"/>
+    </target>
+    <target name="-do-init" depends="-pre-init,-init-private,-init-user,-init-project">
+        <condition property="have.sources">
+            <available file="${src.dir}"/>
+        </condition>
+    </target>
+    <target name="init" depends="-pre-init,-init-private,-init-user,-init-project,-do-init"/>
+
+    <target name="compile" depends="init" description="Compile Java sources">
+        <mkdir dir="${build.web.dir}"/>
+        <mkdir dir="${build.classes.dir}"/>
+        <copy todir="${build.web.dir}">
+            <fileset dir="${web.docbase.dir}" excludes="${build.web.excludes}"/>
+        </copy>
+        <javac srcdir="${src.dir}" destdir="${build.classes.dir}"
+               source="${javac.source}" target="${javac.target}"
+               debug="${javac.debug}" deprecation="${javac.deprecation}"
+               encoding="${javac.encoding}" includeantruntime="false">
+            <classpath path="${javac.classpath}:${j2ee.platform.classpath}"/>
+        </javac>
+        <copy todir="${build.classes.dir}">
+            <fileset dir="${src.dir}" excludes="${build.classes.excludes}"/>
+        </copy>
+    </target>
+
+    <target name="dist" depends="compile" description="Build WAR distribution">
+        <mkdir dir="${dist.dir}"/>
+        <war destfile="${dist.war}" webxml="${webinf.dir}/web.xml">
+            <fileset dir="${build.web.dir}"/>
+        </war>
+    </target>
+
+    <target name="run" depends="dist" description="Deploy and run project in browser">
+        <nbdeploy debugmode="false" clientUrlPart="${client.urlPart}" forceRedeploy="true"/>
+    </target>
+
+    <target name="run-deploy" depends="dist">
+        <nbdeploy debugmode="false" clientUrlPart="${client.urlPart}" forceRedeploy="true"/>
+    </target>
+
+    <target name="clean" depends="init" description="Clean build products">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+</project>
